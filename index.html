@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ГосУслужки — выплата</title>
+<style>
+:root{--bg:#070d1c;--card:#141c33;--card2:#1b2542;--ink:#fff;--mute:#9aa8c9;--bl:#2f7bff;--gr:#3ddc97;--red:#ff4d3d;--or:#ff8a1f;--line:#26325a}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 Calibri,Arial,sans-serif;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);transition:background .3s}
+body.hack{background:#1a0504}
+.screen{display:none;padding:22px 18px 40px;max-width:520px;margin:0 auto}
+.screen.on{display:block}
+h1{font:800 28px/1.15 Arial,sans-serif;margin:0 0 12px}
+.mute{color:var(--mute)}.center{text-align:center}
+.bar{height:12px;border-radius:8px;background:var(--line);overflow:hidden;margin:14px 0}
+.bar i{display:block;height:100%;width:0;background:var(--bl);transition:width .4s}
+.badge{display:inline-block;font-size:12px;letter-spacing:.12em;color:var(--or);border:1px solid var(--line);border-radius:20px;padding:4px 10px;margin-bottom:14px}
+/* fake app */
+.app{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.who{font:800 22px Arial,sans-serif}
+.chips{display:flex;gap:8px;overflow:hidden;margin-bottom:14px}
+.chips span{background:var(--card);border-radius:20px;padding:8px 14px;white-space:nowrap;font-size:15px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.tile{border-radius:16px;padding:14px;min-height:96px;font:700 16px/1.2 Arial,sans-serif;display:flex;align-items:flex-end}
+.t1{background:linear-gradient(135deg,#3a63d8,#6fd0ff)}.t2{background:linear-gradient(135deg,#0f7a6b,#52d6b0)}
+.panel{background:var(--card);border-radius:18px;padding:16px;margin-bottom:12px}
+.panel b{font:800 18px Arial,sans-serif;display:block;margin-bottom:12px}
+.docs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center;font-size:13px}
+.docs i{display:block;width:100%;aspect-ratio:1;border-radius:14px;margin-bottom:6px;font-style:normal;font-size:26px;display:flex;align-items:center;justify-content:center}
+.pay{font:800 22px Arial,sans-serif;color:var(--gr)}
+.pop{position:fixed;left:16px;right:16px;bottom:calc(20px + env(safe-area-inset-bottom,0px));max-width:488px;margin:0 auto;background:#fff;color:#111;border-radius:18px;padding:16px;box-shadow:0 10px 40px #000a}
+.pop .row{display:flex;gap:10px;align-items:center}
+.spin{width:22px;height:22px;border:3px solid #ccd;border-top-color:var(--bl);border-radius:50%;animation:sp 0.8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+/* hack */
+.alarm{color:var(--red);animation:blink .6s infinite}
+@keyframes blink{50%{opacity:.35}}
+.glitch{animation:shake .25s infinite}
+@keyframes shake{0%{transform:translate(0)}25%{transform:translate(-3px,2px)}50%{transform:translate(3px,-2px)}75%{transform:translate(-2px,-3px)}100%{transform:translate(0)}}
+.term{background:#000;border:1px solid #3b0f0b;border-radius:12px;padding:14px;font:14px/1.5 "Courier New",monospace;color:#6dff9c;min-height:320px;white-space:pre-wrap;word-break:break-word}
+.term .b{color:var(--red)}
+.timer{font:800 38px Arial,sans-serif;text-align:center;color:var(--red);margin:10px 0}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:16px;font:700 18px Arial,sans-serif;background:var(--bl);color:#fff;margin-top:12px;text-align:center;text-decoration:none}
+.btn.or{background:var(--or);color:#0a1611}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0}
+.big{font:800 44px Arial,sans-serif;color:var(--or)}
+ol{padding-left:22px;margin:8px 0}li{margin:8px 0}
+.ok{color:var(--gr);font-weight:700}
+small{color:var(--mute);display:block;margin-top:8px}
+</style>
+</head>
+<body>
+
+<section id="s1" class="screen on">
+  <div class="center" style="font-size:72px;margin-top:30px">🏛️</div>
+  <h1 class="center">Вам положена<br>выплата 15 000 ₽</h1>
+  <p class="mute center">Портал «ГосУслужки» (пародия)<br>Выполняем вход через QR…</p>
+  <div class="bar"><i id="b1"></i></div>
+</section>
+
+<section id="s2" class="screen">
+  <div class="badge">ПАРОДИЯ · УЧЕБНАЯ ДЕМОНСТРАЦИЯ</div>
+  <div class="app"><div class="who">Привет, Гражданин 👋</div><div style="font-size:24px">🔍 🔔</div></div>
+  <div class="chips"><span>Запись к врачу</span><span>Поступление</span><span>Налоги</span></div>
+  <div class="tiles"><div class="tile t1">Доступ к важным сайтам</div><div class="tile t2">Защита близких от взлома</div></div>
+  <div class="panel"><b>Начисления</b><div class="pay">+ 15 000 ₽</div><div class="mute">нажмите, чтобы получить</div></div>
+  <div class="panel"><b>Документы</b>
+    <div class="docs"><div><i style="background:#8a1a12">🛂</i>Паспорт</div><div><i style="background:#14509b">➕</i>Полис</div><div><i style="background:#0f7a45">🛡️</i>СНИЛС</div><div><i style="background:#2a3358">📂</i>Все</div></div>
+  </div>
+  <div class="pop"><div class="row"><div class="spin"></div><div><b>Подтверждаем личность…</b><br><span style="color:#556">Загружаем ваши данные</span></div></div></div>
+</section>
+
+<section id="s3" class="screen">
+  <h1 class="alarm center">⚠ ВАС ВЗЛОМАЛИ ⚠</h1>
+  <div class="term" id="term"></div>
+  <div class="timer" id="timer"></div>
+  <button class="btn" id="stop" hidden>ОСТАНОВИТЬ ВЗЛОМ</button>
+</section>
+
+<section id="s4" class="screen">
+  <h1>Выдыхайте 😄<br>Это была шутка</h1>
+  <p><span class="ok">Мы ничего не взломали, не сохранили и никуда не отправили.</span> «ГосУслужки» — вымышленный сайт, никакого входа и ваших данных здесь нет. Но настоящий мошенник на нашем месте мог бы сделать куда хуже.</p>
+  <div class="card">
+    <div class="mute">Вы только что сами:</div>
+    <ol>
+      <li>отсканировали код, не зная, что внутри;</li>
+      <li>открыли ссылку, не прочитав её;</li>
+      <li>поверили в «выплату от государства».</li>
+    </ol>
+    <small>Так работает квишинг — фишинг через QR-коды.</small>
+  </div>
+  <div class="card">
+    <div class="big">+68%</div>
+    <div>рост мошеннических операций в России за год (II кв. 2025 → II кв. 2026, данные ЦБ; в статистику входят все операции без согласия клиентов, не только QR).</div>
+  </div>
+  <div class="card">
+    <b>Как не попасться</b>
+    <ol>
+      <li>Посмотрите, куда ведёт код, <i>до</i> перехода.</li>
+      <li>Не приклеена ли наклейка поверх настоящего QR?</li>
+      <li>Госуслуги и банки не раздают выплаты по QR из рекламы. Заходите на их сайт сами, набрав адрес вручную.</li>
+      <li>Не вводите пароли и данные карты после перехода по QR.</li>
+      <li>Сомневаетесь — проверьте ссылку в SafeQR.</li>
+    </ol>
+  </div>
+  <a class="btn" id="site" href="https://safeqr-web.onrender.com" target="_blank" rel="noopener">Перейти на сайт SafeQR →</a>
+  <a class="btn or" id="apk" href="SAFEQR_Android_1_1.apk" download="SAFEQR_Android_1_1.apk">Скачать для Android (APK)</a>
+  <button class="btn ghost" id="again">Посмотреть ещё раз</button>
+  <p class="center"><small>Учебный проект SafeQR. Страница ничего не собирает и не отправляет. Название «ГосУслужки» вымышленное, с официальными сервисами не связано.</small></p>
+</section>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  function show(n){["s1","s2","s3","s4"].forEach(function(s){$(s).classList.toggle("on",s===n)});window.scrollTo(0,0)}
+  function device(){
+    var ua=navigator.userAgent||"",os="неопознанный гаджет";
+    if(/iPhone|iPad/.test(ua))os="iPhone";else if(/Android/.test(ua))os="Android";else if(/Windows/.test(ua))os="Windows";else if(/Mac/.test(ua))os="Mac";
+    var br=/Edg\//.test(ua)?"Edge":/OPR\//.test(ua)?"Opera":/YaBrowser/.test(ua)?"Яндекс Браузер":/Chrome\//.test(ua)?"Chrome":/Safari\//.test(ua)?"Safari":/Firefox\//.test(ua)?"Firefox":"браузер";
+    var tz="";try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){}
+    return {os:os,br:br,scr:(screen.width||"?")+"×"+(screen.height||"?"),lang:navigator.language||"?",tz:tz||"где-то на Земле"};
+  }
+  if(!/Android/.test(navigator.userAgent||""))$("apk").textContent="Приложение для Android (APK)";
+
+  function start(){
+    document.body.classList.remove("hack");show("s1");
+    var b=$("b1");b.style.width="0";var p=0;
+    var t=setInterval(function(){p+=25;b.style.width=p+"%";if(p>=100){clearInterval(t);setTimeout(fakeApp,400)}},450);
+  }
+  function fakeApp(){show("s2");setTimeout(hack,2600)}
+
+  function hack(){
+    var d=device();
+    document.body.classList.add("hack");show("s3");
+    try{navigator.vibrate&&navigator.vibrate([200,100,200,100,400])}catch(e){}
+    var sc=$("s3");sc.classList.add("glitch");setTimeout(function(){sc.classList.remove("glitch")},1200);
+    var term=$("term"),stop=$("stop"),timer=$("timer");
+    term.textContent="";stop.hidden=true;timer.textContent="";
+    var lines=[
+      "> вход через QR… принят без вопросов",
+      "> найден: "+d.os+", "+d.br+" ✔",
+      "> экран "+d.scr+" · язык "+d.lang+" · пояс "+d.tz,
+      "> открываю «Документы»…",
+      "> паспорт: ПОЛУЧЕН (данные: [ЗАСЕКРЕЧЕНО], фото: подозрительно красивое)",
+      "> полис ОМС: ПОЛУЧЕН · СНИЛС: ПОЛУЧЕН",
+      "> меняю фото в паспорте на кота 🐱",
+      "> оформляю налоговый вычет… себе 💸",
+      "> записываю вас к врачу… на март 2031 года 📅",
+      "> оформляю на вас кредит на 40 000 000 бургеров 🍔",
+      "[!] ВСЁ. ТЕПЕРЬ ВЫ ПРИНАДЛЕЖИТЕ НАМ."
+    ];
+    var i=0;
+    (function next(){
+      if(i>=lines.length){countdown();return}
+      var l=lines[i++];
+      term.innerHTML+=(l.charAt(0)==="["?'<span class="b">'+l+"</span>":l)+"\n";
+      term.scrollTop=term.scrollHeight;
+      setTimeout(next,i<5?650:900);
+    })();
+    function countdown(){
+      var n=5;stop.hidden=false;timer.textContent="Удаление всех данных через "+n;
+      var c=setInterval(function(){n--;if(n<=0){clearInterval(c);reveal()}else timer.textContent="Удаление всех данных через "+n},1000);
+      stop.onclick=function(){clearInterval(c);reveal()};
+    }
+  }
+  function reveal(){document.body.classList.remove("hack");show("s4")}
+  $("again").onclick=start;
+  start();
+})();
+</script>
+</body>
+</html>
